@@ -1,0 +1,798 @@
+[
+  {
+    "id": "r-001",
+    "title": "Pâtes au thon",
+    "category": "plat",
+    "difficulty": "facile",
+    "durationMin": 20,
+    "servings": 2,
+    "image": "pates-thon.jpg",
+    "ingredients": [
+      {
+        "name": "Pâtes",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Thon",
+        "quantity": 1,
+        "unit": "boîte"
+      },
+      {
+        "name": "Tomates cerises",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Huile d'olive",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Faire cuire les pâtes dans l'eau bouillante salée.",
+      "Faire dorer l'oignon émincé dans l'huile d'olive.",
+      "Ajouter les tomates coupées en deux et cuire 5 minutes.",
+      "Ajouter le thon égoutté, puis mélanger avec les pâtes."
+    ]
+  },
+  {
+    "id": "r-002",
+    "title": "Omelette aux champignons",
+    "category": "plat",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 2,
+    "image": "omelette-champignons.jpg",
+    "ingredients": [
+      {
+        "name": "Œufs",
+        "quantity": 4,
+        "unit": "pièce"
+      },
+      {
+        "name": "Champignons",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Persil",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Émincer les champignons et les faire dorer dans le beurre.",
+      "Battre les œufs avec le persil, du sel et du poivre.",
+      "Verser les œufs sur les champignons et cuire à feu doux.",
+      "Plier l'omelette et servir aussitôt."
+    ]
+  },
+  {
+    "id": "r-003",
+    "title": "Riz sauté aux légumes",
+    "category": "plat",
+    "difficulty": "facile",
+    "durationMin": 25,
+    "servings": 2,
+    "image": "riz-saute-legumes.jpg",
+    "ingredients": [
+      {
+        "name": "Riz",
+        "quantity": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Carottes",
+        "quantity": 2,
+        "unit": "pièce"
+      },
+      {
+        "name": "Petits pois",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Œufs",
+        "quantity": 2,
+        "unit": "pièce"
+      },
+      {
+        "name": "Sauce soja",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Cuire le riz, l'égoutter et le laisser refroidir.",
+      "Faire sauter les carottes en petits dés pendant 5 minutes.",
+      "Ajouter les petits pois, puis les œufs battus en remuant.",
+      "Ajouter le riz et la sauce soja, puis faire sauter 3 minutes."
+    ]
+  },
+  {
+    "id": "r-004",
+    "title": "Curry de pois chiches",
+    "category": "plat",
+    "difficulty": "moyen",
+    "durationMin": 35,
+    "servings": 4,
+    "image": "curry-pois-chiches.jpg",
+    "ingredients": [
+      {
+        "name": "Pois chiches cuits",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Lait de coco",
+        "quantity": 400,
+        "unit": "ml"
+      },
+      {
+        "name": "Tomates concassées",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Curry",
+        "quantity": 2,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      "Faire revenir l'oignon émincé avec le curry.",
+      "Ajouter les tomates et laisser réduire 10 minutes.",
+      "Ajouter les pois chiches et le lait de coco.",
+      "Laisser mijoter 15 minutes et servir avec du riz."
+    ]
+  },
+  {
+    "id": "r-005",
+    "title": "Salade grecque",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 2,
+    "image": "salade-grecque.jpg",
+    "ingredients": [
+      {
+        "name": "Concombre",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Tomates",
+        "quantity": 3,
+        "unit": "pièce"
+      },
+      {
+        "name": "Feta",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Olives noires",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Huile d'olive",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Couper le concombre et les tomates en morceaux.",
+      "Ajouter les olives et la feta en dés.",
+      "Arroser d'huile d'olive, poivrer et mélanger."
+    ]
+  },
+  {
+    "id": "r-006",
+    "title": "Soupe de lentilles",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 40,
+    "servings": 4,
+    "image": "soupe-lentilles.jpg",
+    "ingredients": [
+      {
+        "name": "Lentilles corail",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Carottes",
+        "quantity": 2,
+        "unit": "pièce"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Cumin",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "name": "Eau",
+        "quantity": 1.2,
+        "unit": "l"
+      }
+    ],
+    "steps": [
+      "Faire revenir l'oignon et les carottes en morceaux.",
+      "Ajouter les lentilles rincées, le cumin et l'eau.",
+      "Laisser cuire 25 minutes à feu moyen.",
+      "Mixer, saler et servir chaud."
+    ]
+  },
+  {
+    "id": "r-007",
+    "title": "Velouté de carottes",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 35,
+    "servings": 4,
+    "image": "veloute-carottes.jpg",
+    "ingredients": [
+      {
+        "name": "Carottes",
+        "quantity": 600,
+        "unit": "g"
+      },
+      {
+        "name": "Pomme de terre",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Crème liquide",
+        "quantity": 10,
+        "unit": "cl"
+      },
+      {
+        "name": "Bouillon de légumes",
+        "quantity": 1,
+        "unit": "l"
+      }
+    ],
+    "steps": [
+      "Éplucher et couper les légumes en morceaux.",
+      "Les cuire 25 minutes dans le bouillon.",
+      "Mixer avec la crème et rectifier l'assaisonnement."
+    ]
+  },
+  {
+    "id": "r-008",
+    "title": "Taboulé à la menthe",
+    "category": "entree",
+    "difficulty": "moyen",
+    "durationMin": 30,
+    "servings": 4,
+    "image": "taboule-menthe.jpg",
+    "ingredients": [
+      {
+        "name": "Semoule fine",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Tomates",
+        "quantity": 3,
+        "unit": "pièce"
+      },
+      {
+        "name": "Concombre",
+        "quantity": 0.5,
+        "unit": "pièce"
+      },
+      {
+        "name": "Menthe",
+        "quantity": 1,
+        "unit": "bouquet"
+      },
+      {
+        "name": "Citrons",
+        "quantity": 2,
+        "unit": "pièce"
+      }
+    ],
+    "steps": [
+      "Faire gonfler la semoule dans 20 cl d'eau chaude.",
+      "Couper les tomates et le concombre en petits dés.",
+      "Ciseler la menthe et presser les citrons.",
+      "Mélanger le tout et laisser reposer 15 minutes au frais."
+    ]
+  },
+  {
+    "id": "r-009",
+    "title": "Mousse au chocolat",
+    "category": "dessert",
+    "difficulty": "moyen",
+    "durationMin": 20,
+    "servings": 4,
+    "image": "mousse-chocolat.jpg",
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Œufs",
+        "quantity": 6,
+        "unit": "pièce"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Faire fondre le chocolat au bain-marie.",
+      "Séparer les blancs des jaunes, puis mélanger les jaunes au chocolat.",
+      "Monter les blancs en neige avec le sucre.",
+      "Incorporer les blancs délicatement et réserver 3 heures au frais."
+    ]
+  },
+  {
+    "id": "r-010",
+    "title": "Crêpes",
+    "category": "dessert",
+    "difficulty": "facile",
+    "durationMin": 30,
+    "servings": 4,
+    "image": "crepes.jpg",
+    "ingredients": [
+      {
+        "name": "Farine",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Œufs",
+        "quantity": 3,
+        "unit": "pièce"
+      },
+      {
+        "name": "Lait",
+        "quantity": 50,
+        "unit": "cl"
+      },
+      {
+        "name": "Beurre fondu",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Mélanger la farine et les œufs.",
+      "Verser le lait petit à petit en fouettant, puis le beurre.",
+      "Laisser reposer la pâte si possible.",
+      "Cuire chaque crêpe 1 minute par face dans une poêle chaude."
+    ]
+  },
+  {
+    "id": "r-011",
+    "title": "Riz au lait",
+    "category": "dessert",
+    "difficulty": "facile",
+    "durationMin": 45,
+    "servings": 4,
+    "image": "riz-au-lait.jpg",
+    "ingredients": [
+      {
+        "name": "Riz rond",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "unit": "l"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Vanille",
+        "quantity": 1,
+        "unit": "gousse"
+      }
+    ],
+    "steps": [
+      "Porter le lait à ébullition avec la vanille fendue.",
+      "Verser le riz en pluie et cuire 35 minutes à feu doux.",
+      "Ajouter le sucre et cuire encore 5 minutes.",
+      "Laisser refroidir avant de servir."
+    ]
+  },
+  {
+    "id": "r-012",
+    "title": "Tarte aux pommes",
+    "category": "dessert",
+    "difficulty": "difficile",
+    "durationMin": 70,
+    "servings": 6,
+    "image": "tarte-pommes.jpg",
+    "ingredients": [
+      {
+        "name": "Farine",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre froid",
+        "quantity": 125,
+        "unit": "g"
+      },
+      {
+        "name": "Pommes",
+        "quantity": 5,
+        "unit": "pièce"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Eau",
+        "quantity": 5,
+        "unit": "cl"
+      }
+    ],
+    "steps": [
+      "Sabler la farine et le beurre, puis ajouter l'eau pour former une boule.",
+      "Laisser reposer la pâte 30 minutes au frais.",
+      "Étaler la pâte dans un moule et la piquer à la fourchette.",
+      "Disposer les pommes en lamelles et saupoudrer de sucre.",
+      "Cuire 35 minutes à 180 °C."
+    ]
+  },
+  {
+    "id": "r-013",
+    "title": "Porridge à la banane",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 10,
+    "servings": 1,
+    "image": "porridge-banane.jpg",
+    "ingredients": [
+      {
+        "name": "Flocons d'avoine",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Lait",
+        "quantity": 25,
+        "unit": "cl"
+      },
+      {
+        "name": "Banane",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Miel",
+        "quantity": 1,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      "Chauffer le lait avec les flocons d'avoine.",
+      "Remuer 5 minutes à feu doux.",
+      "Ajouter la banane en rondelles et le miel."
+    ]
+  },
+  {
+    "id": "r-014",
+    "title": "Pain perdu",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 2,
+    "image": "pain-perdu.jpg",
+    "ingredients": [
+      {
+        "name": "Pain rassis",
+        "quantity": 4,
+        "unit": "tranche"
+      },
+      {
+        "name": "Œufs",
+        "quantity": 2,
+        "unit": "pièce"
+      },
+      {
+        "name": "Lait",
+        "quantity": 20,
+        "unit": "cl"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Battre les œufs avec le lait et le sucre.",
+      "Tremper les tranches de pain des deux côtés.",
+      "Les faire dorer au beurre 3 minutes par face."
+    ]
+  },
+  {
+    "id": "r-015",
+    "title": "Pancakes moelleux",
+    "category": "petit-dejeuner",
+    "difficulty": "moyen",
+    "durationMin": 25,
+    "servings": 3,
+    "image": "pancakes.jpg",
+    "ingredients": [
+      {
+        "name": "Farine",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Œufs",
+        "quantity": 2,
+        "unit": "pièce"
+      },
+      {
+        "name": "Lait",
+        "quantity": 25,
+        "unit": "cl"
+      },
+      {
+        "name": "Levure chimique",
+        "quantity": 1,
+        "unit": "sachet"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 25,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Mélanger la farine, la levure et le sucre.",
+      "Ajouter les œufs, puis le lait en fouettant.",
+      "Verser de petites louches dans une poêle chaude.",
+      "Retourner quand des bulles apparaissent à la surface."
+    ]
+  },
+  {
+    "id": "r-016",
+    "title": "Shakshuka",
+    "category": "petit-dejeuner",
+    "difficulty": "moyen",
+    "durationMin": 30,
+    "servings": 2,
+    "image": "shakshuka.jpg",
+    "ingredients": [
+      {
+        "name": "Œufs",
+        "quantity": 4,
+        "unit": "pièce"
+      },
+      {
+        "name": "Tomates concassées",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Poivron rouge",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Paprika",
+        "quantity": 1,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      "Faire revenir l'oignon et le poivron émincés.",
+      "Ajouter les tomates et le paprika, puis mijoter 12 minutes.",
+      "Creuser quatre puits et y casser les œufs.",
+      "Couvrir et cuire 6 minutes à feu doux."
+    ]
+  },
+  {
+    "id": "r-017",
+    "title": "Houmous",
+    "category": "encas",
+    "difficulty": "facile",
+    "durationMin": 10,
+    "servings": 4,
+    "image": "houmous.jpg",
+    "ingredients": [
+      {
+        "name": "Pois chiches cuits",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Tahini",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Ail",
+        "quantity": 1,
+        "unit": "gousse"
+      },
+      {
+        "name": "Huile d'olive",
+        "quantity": 3,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Rincer et égoutter les pois chiches.",
+      "Mixer avec le tahini, le jus de citron et l'ail.",
+      "Ajouter l'huile d'olive et un peu d'eau pour assouplir."
+    ]
+  },
+  {
+    "id": "r-018",
+    "title": "Quesadillas au fromage",
+    "category": "encas",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 2,
+    "image": "quesadillas-fromage.jpg",
+    "ingredients": [
+      {
+        "name": "Tortillas de blé",
+        "quantity": 4,
+        "unit": "pièce"
+      },
+      {
+        "name": "Fromage râpé",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Poivron",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Maïs",
+        "quantity": 80,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Couper le poivron en petits dés.",
+      "Garnir deux tortillas de fromage, de poivron et de maïs.",
+      "Couvrir avec les deux autres tortillas.",
+      "Dorer 3 minutes par face et couper en triangles."
+    ]
+  },
+  {
+    "id": "r-019",
+    "title": "Toast à l'avocat",
+    "category": "encas",
+    "difficulty": "facile",
+    "durationMin": 10,
+    "servings": 1,
+    "image": "toast-avocat.jpg",
+    "ingredients": [
+      {
+        "name": "Pain complet",
+        "quantity": 2,
+        "unit": "tranche"
+      },
+      {
+        "name": "Avocat",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Citron",
+        "quantity": 0.5,
+        "unit": "pièce"
+      },
+      {
+        "name": "Graines de sésame",
+        "quantity": 1,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      "Griller les tranches de pain.",
+      "Écraser l'avocat avec le jus de citron, du sel et du poivre.",
+      "Étaler sur le pain et parsemer de sésame."
+    ]
+  },
+  {
+    "id": "r-020",
+    "title": "Falafels maison",
+    "category": "encas",
+    "difficulty": "difficile",
+    "durationMin": 50,
+    "servings": 4,
+    "image": "falafels.jpg",
+    "ingredients": [
+      {
+        "name": "Pois chiches secs",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Persil",
+        "quantity": 1,
+        "unit": "bouquet"
+      },
+      {
+        "name": "Ail",
+        "quantity": 2,
+        "unit": "gousse"
+      },
+      {
+        "name": "Cumin",
+        "quantity": 2,
+        "unit": "c. à café"
+      },
+      {
+        "name": "Farine",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Faire tremper les pois chiches 12 heures, puis bien les égoutter.",
+      "Mixer avec l'oignon, l'ail, le persil et le cumin.",
+      "Ajouter la farine et laisser reposer 30 minutes au frais.",
+      "Former des boulettes de la taille d'une noix.",
+      "Les frire 4 minutes dans l'huile chaude jusqu'à ce qu'elles soient dorées."
+    ]
+  }
+]
