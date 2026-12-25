@@ -1,31 +1,48 @@
-import React from 'react';
-import { Button } from '@/components/atoms/Button';
-import { StateMessage } from '@/components/molecules/StateMessage';
+import React, { useCallback, useEffect } from 'react';
+import { RecipeList } from '@/components/organisms/RecipeList';
 import { Header } from '@/components/organisms/Header';
 import { AppLayout } from '@/components/templates/AppLayout';
 import type { DiscoverScreenProps } from '@/navigation/types';
+import { useRecipesStore } from '@/store/useRecipesStore';
+import { IDLE_RESOURCE } from '@/types/resource';
+import { CATEGORY_LABELS } from '@/utils/recipeLabels';
 
 export function CategoryScreen({
   navigation,
   route,
 }: DiscoverScreenProps<'Category'>) {
+  const { category } = route.params;
+  const { status, data } = useRecipesStore(
+    state => state.byCategory[category] ?? IDLE_RESOURCE,
+  );
+  const loadCategory = useRecipesStore(state => state.loadCategory);
+
+  useEffect(() => {
+    loadCategory(category);
+  }, [category, loadCategory]);
+
+  const openRecipe = useCallback(
+    (recipeId: string) => navigation.navigate('RecipeDetail', { recipeId }),
+    [navigation],
+  );
+
   return (
     <AppLayout
       safeBottom={false}
+      scrollable={false}
       header={
         <Header
-          title={`Catégorie : ${route.params.category}`}
+          title={CATEGORY_LABELS[category]}
           onBack={() => navigation.goBack()}
         />
       }
     >
-      <StateMessage kind="empty" message="Aucune recette pour le moment." />
-      <Button
-        label="Voir une recette"
-        variant="secondary"
-        onPress={() =>
-          navigation.navigate('RecipeDetail', { recipeId: 'r-001' })
-        }
+      <RecipeList
+        recipes={data ?? []}
+        status={status}
+        emptyMessage="Aucune recette dans cette catégorie."
+        onRetry={() => loadCategory(category)}
+        onPressRecipe={openRecipe}
       />
     </AppLayout>
   );
