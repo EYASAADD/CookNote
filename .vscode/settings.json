@@ -1,0 +1,6 @@
+{
+  "java.import.gradle.enabled": false,
+  "gradle.autoDetect": "off",
+  "java.configuration.updateBuildConfiguration": "disabled",
+  "typescript.tsdk": "node_modules/typescript/lib"
+}
