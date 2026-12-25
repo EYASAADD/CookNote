@@ -82,3 +82,6 @@ keystore.properties
 # Release outputs
 *.apk
 *.aab
+
+# Local logs
+*.log
