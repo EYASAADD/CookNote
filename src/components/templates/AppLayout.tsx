@@ -18,6 +18,8 @@ interface AppLayoutProps {
   scrollable?: boolean;
   /** À désactiver dans les onglets : la barre d'onglets gère déjà le bas. */
   safeBottom?: boolean;
+  /** Le contenu passe sous la barre d'état (ex. photo plein écran). */
+  isFullBleed?: boolean;
   children: React.ReactNode;
 }
 
@@ -26,6 +28,7 @@ export function AppLayout({
   footer,
   scrollable = true,
   safeBottom = true,
+  isFullBleed = false,
   children,
 }: AppLayoutProps) {
   const { colors, mode } = useTheme();
@@ -40,7 +43,7 @@ export function AppLayout({
       <StatusBar
         barStyle={mode === 'dark' ? 'light-content' : 'dark-content'}
       />
-      {header ?? <View style={{ height: insets.top }} />}
+      {header ?? (isFullBleed ? null : <View style={{ height: insets.top }} />)}
       {scrollable ? (
         <ScrollView
           style={styles.fill}
