@@ -1,5 +1,5 @@
 import { Clock } from 'lucide-react-native';
-import React, { useState } from 'react';
+import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/atoms/AppText';
 import { Badge } from '@/components/atoms/Badge';
@@ -13,11 +13,16 @@ import { formatQuantity, scaleQuantity } from '@/utils/scaleQuantity';
 
 interface RecipeContentProps {
   recipe: Recipe;
+  servings: number;
+  onChangeServings: (servings: number) => void;
 }
 
-export function RecipeContent({ recipe }: RecipeContentProps) {
+export function RecipeContent({
+  recipe,
+  servings,
+  onChangeServings,
+}: RecipeContentProps) {
   const { colors } = useTheme();
-  const [servings, setServings] = useState(recipe.servings);
 
   return (
     <View>
@@ -36,7 +41,7 @@ export function RecipeContent({ recipe }: RecipeContentProps) {
           <AppText variant="heading" accessibilityRole="header">
             Ingrédients
           </AppText>
-          <ServingsSelector value={servings} onChange={setServings} />
+          <ServingsSelector value={servings} onChange={onChangeServings} />
         </View>
         <View>
           {recipe.ingredients.map(({ name, quantity, unit }, index) => (
