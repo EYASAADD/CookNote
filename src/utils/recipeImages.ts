@@ -1,4 +1,5 @@
 import type { ImageSourcePropType } from 'react-native';
+import { photoRepository } from '@/repositories/photoRepository';
 
 /**
  * Photos du catalogue. Metro exige un `require` écrit en toutes lettres :
@@ -7,8 +8,6 @@ import type { ImageSourcePropType } from 'react-native';
 const CATALOG_IMAGES: Record<string, ImageSourcePropType> = {};
 
 export function getRecipeImage(image: string): ImageSourcePropType | null {
-  if (image.startsWith('file://')) {
-    return { uri: image };
-  }
-  return CATALOG_IMAGES[image] ?? null;
+  const photoUri = photoRepository.getUri(image);
+  return photoUri ? { uri: photoUri } : CATALOG_IMAGES[image] ?? null;
 }
