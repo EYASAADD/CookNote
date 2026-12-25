@@ -1,12 +1,17 @@
+import { randomUUID } from 'react-native-quick-crypto';
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 import { RecipeNotFoundError } from '@/repositories/errors';
+import { photoRepository } from '@/repositories/photoRepository';
 import { recipeRepository } from '@/repositories/recipeRepository';
-import type { Category, Recipe } from '@/types/recipe';
+import type { Category, Recipe, RecipeInput } from '@/types/recipe';
 import {
   IDLE_RESOURCE,
   type RecipeError,
   type Resource,
 } from '@/types/resource';
+import { useFavoritesStore } from './useFavoritesStore';
+import { userDataOptions } from './userData';
 
 interface RecipesState {
   catalog: Resource<Recipe[]>;
@@ -15,15 +20,25 @@ interface RecipesState {
   /** Une entrée par catégorie : deux écrans ouverts ne se mélangent pas. */
   byCategory: Partial<Record<Category, Resource<Recipe[]>>>;
   details: Record<string, Resource<Recipe>>;
+  /** Recettes créées par l'utilisateur : la seule partie enregistrée. */
+  myRecipes: Recipe[];
 }
 
 interface RecipesActions {
   loadDiscover: () => Promise<void>;
+  loadCatalog: () => Promise<void>;
   drawFeatured: () => Promise<void>;
   loadCategory: (category: Category) => Promise<void>;
   loadRecipe: (id: string) => Promise<void>;
   search: (text: string) => Promise<void>;
+  addMyRecipe: (input: RecipeInput) => Promise<string>;
+  updateMyRecipe: (id: string, changes: Partial<RecipeInput>) => Promise<void>;
+  deleteMyRecipe: (id: string) => void;
 }
+
+type PersistedRecipes = Pick<RecipesState, 'myRecipes'>;
+
+const EMPTY: PersistedRecipes = { myRecipes: [] };
 
 function toRecipeError(error: unknown): RecipeError {
   return error instanceof RecipeNotFoundError ? 'not-found' : 'unexpected';
@@ -47,66 +62,112 @@ async function track<T>(
 let lastSearchId = 0;
 
 export const useRecipesStore = create<RecipesState & RecipesActions>()(
-  (set, get) => ({
-    catalog: IDLE_RESOURCE,
-    featured: IDLE_RESOURCE,
-    searchResults: IDLE_RESOURCE,
-    byCategory: {},
-    details: {},
+  persist(
+    (set, get) => ({
+      ...EMPTY,
+      catalog: IDLE_RESOURCE,
+      featured: IDLE_RESOURCE,
+      searchResults: IDLE_RESOURCE,
+      byCategory: {},
+      details: {},
 
-    loadDiscover: async () => {
-      const { catalog, featured } = get();
-      await Promise.all([
-        track(catalog.data, recipeRepository.getAll, resource =>
+      loadCatalog: () =>
+        track(get().catalog.data, recipeRepository.getAll, resource =>
           set({ catalog: resource }),
         ),
-        track(
-          featured.data,
-          () => recipeRepository.getRandom(),
+
+      loadDiscover: async () => {
+        const { featured, loadCatalog } = get();
+        await Promise.all([
+          loadCatalog(),
+          track(
+            featured.data,
+            () => recipeRepository.getRandom(),
+            resource => set({ featured: resource }),
+          ),
+        ]);
+      },
+
+      drawFeatured: () => {
+        const current = get().featured.data;
+        return track(
+          current,
+          () => recipeRepository.getRandom(current?.id),
           resource => set({ featured: resource }),
+        );
+      },
+
+      loadCategory: category =>
+        track(
+          get().byCategory[category]?.data ?? null,
+          () => recipeRepository.getByCategory(category),
+          resource =>
+            set(state => ({
+              byCategory: { ...state.byCategory, [category]: resource },
+            })),
         ),
-      ]);
-    },
 
-    drawFeatured: () => {
-      const current = get().featured.data;
-      return track(
-        current,
-        () => recipeRepository.getRandom(current?.id),
-        resource => set({ featured: resource }),
-      );
-    },
+      loadRecipe: id =>
+        track(
+          get().details[id]?.data ?? null,
+          () => recipeRepository.getById(id),
+          resource =>
+            set(state => ({ details: { ...state.details, [id]: resource } })),
+        ),
 
-    loadCategory: category =>
-      track(
-        get().byCategory[category]?.data ?? null,
-        () => recipeRepository.getByCategory(category),
-        resource =>
-          set(state => ({
-            byCategory: { ...state.byCategory, [category]: resource },
-          })),
-      ),
+      search: text => {
+        lastSearchId += 1;
+        const searchId = lastSearchId;
+        return track(
+          get().searchResults.data,
+          () => recipeRepository.search(text),
+          resource => {
+            if (searchId === lastSearchId) {
+              set({ searchResults: resource });
+            }
+          },
+        );
+      },
 
-    loadRecipe: id =>
-      track(
-        get().details[id]?.data ?? null,
-        () => recipeRepository.getById(id),
-        resource =>
-          set(state => ({ details: { ...state.details, [id]: resource } })),
-      ),
+      addMyRecipe: async input => {
+        const recipe: Recipe = {
+          ...input,
+          id: `u-${randomUUID()}`,
+          image: await photoRepository.save(input.image),
+        };
+        set(state => ({ myRecipes: [recipe, ...state.myRecipes] }));
+        return recipe.id;
+      },
 
-    search: text => {
-      lastSearchId += 1;
-      const searchId = lastSearchId;
-      return track(
-        get().searchResults.data,
-        () => recipeRepository.search(text),
-        resource => {
-          if (searchId === lastSearchId) {
-            set({ searchResults: resource });
-          }
-        },
-      );
-    },
-  }),
+      updateMyRecipe: async (id, changes) => {
+        const previous = get().myRecipes.find(recipe => recipe.id === id);
+        if (!previous) {
+          throw new RecipeNotFoundError(id);
+        }
+        const image = await photoRepository.save(
+          changes.image ?? previous.image,
+        );
+        set(state => ({
+          myRecipes: state.myRecipes.map(recipe =>
+            recipe.id === id ? { ...recipe, ...changes, image } : recipe,
+          ),
+        }));
+        if (image !== previous.image) {
+          await photoRepository.remove(previous.image);
+        }
+      },
+
+      deleteMyRecipe: id => {
+        const recipe = get().myRecipes.find(item => item.id === id);
+        set(state => ({
+          myRecipes: state.myRecipes.filter(item => item.id !== id),
+        }));
+        useFavoritesStore.getState().removeFavorite(id);
+        if (recipe) {
+          photoRepository.remove(recipe.image);
+        }
+      },
+    }),
+    userDataOptions('recipes', EMPTY, ({ myRecipes }) => ({ myRecipes })),
+  ),
 );

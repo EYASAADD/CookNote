@@ -1,10 +1,12 @@
 import { useAuthStore } from './useAuthStore';
 import { useFavoritesStore } from './useFavoritesStore';
+import { useRecipesStore } from './useRecipesStore';
 import { userKey, type UserStore } from './userData';
 
 /** Stores dont les données appartiennent à l'utilisateur connecté. */
 export const USER_STORES: Record<string, UserStore> = {
   favorites: useFavoritesStore,
+  recipes: useRecipesStore,
 };
 
 function loadUserData(userId: string | null): void {
