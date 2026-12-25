@@ -74,3 +74,12 @@ export type JournalScreenProps<Name extends keyof JournalStackParamList> =
     NativeStackScreenProps<JournalStackParamList, Name>,
     TabScreenProps<'JournalTab'>
   >;
+
+/** Écran partagé par les onglets Découvrir et Mes recettes. */
+export type RecipeDetailScreenProps = CompositeScreenProps<
+  NativeStackScreenProps<
+    Pick<DiscoverStackParamList, 'RecipeDetail'>,
+    'RecipeDetail'
+  >,
+  TabScreenProps<keyof AppTabsParamList>
+>;
