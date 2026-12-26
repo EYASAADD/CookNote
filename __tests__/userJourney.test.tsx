@@ -4,7 +4,9 @@ import ReactTestRenderer, { act } from 'react-test-renderer';
 import { useCameraPermission } from 'react-native-vision-camera';
 import { CodeScanner } from 'react-native-vision-camera-barcode-scanner';
 import { useAuthStore } from '@/store/useAuthStore';
+import { useFavoritesStore } from '@/store/useFavoritesStore';
 import { useJournalStore } from '@/store/useJournalStore';
+import { useRecipesStore } from '@/store/useRecipesStore';
 import App from '../App';
 
 let renderer: ReactTestRenderer.ReactTestRenderer;
@@ -169,4 +171,37 @@ describe('carnet', () => {
     await press('Ouvrir les réglages');
     expect(openSettings).toHaveBeenCalled();
   });
+});
+
+test('le profil affiche des statistiques toujours à jour', async () => {
+  await act(async () => {
+    useFavoritesStore.setState({ recipeIds: [] });
+    useRecipesStore.setState({ myRecipes: [] });
+    useJournalStore.setState({ entries: [] });
+  });
+  await press('Ouvrir mon profil');
+  expect(isShown('Favoris : 0')).toBe(true);
+  expect(isShown('Recettes créées : 0')).toBe(true);
+  expect(isShown('Plats réalisés : 0')).toBe(true);
+  expect(isShown('Note moyenne : Aucune')).toBe(true);
+
+  const entry = {
+    recipeId: 'r-001',
+    recipeTitle: 'Pâtes au thon',
+    photo: 'photos/plat.jpg',
+    date: '2026-12-20T12:00:00.000Z',
+    comment: '',
+  };
+  await act(async () => {
+    useFavoritesStore.getState().toggleFavorite('r-001');
+    useJournalStore.setState({
+      entries: [
+        { ...entry, id: 'a', rating: 4 },
+        { ...entry, id: 'b', rating: 5 },
+      ],
+    });
+  });
+  expect(isShown('Favoris : 1')).toBe(true);
+  expect(isShown('Plats réalisés : 2')).toBe(true);
+  expect(isShown('Note moyenne : 4,5 / 5')).toBe(true);
 });

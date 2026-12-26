@@ -4,6 +4,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { Button } from '@/components/atoms/Button';
 import { SettingSwitch } from '@/components/molecules/SettingSwitch';
 import { Header } from '@/components/organisms/Header';
+import { ProfileStats } from '@/components/organisms/ProfileStats';
 import { AppLayout } from '@/components/templates/AppLayout';
 import type { RootScreenProps } from '@/navigation/types';
 import { selectCurrentUser, useAuthStore } from '@/store/useAuthStore';
@@ -35,6 +36,7 @@ export function ProfileScreen({ navigation }: RootScreenProps<'Profile'>) {
         />
       }
     >
+      <ProfileStats />
       <SettingSwitch
         label="Thème sombre"
         value={mode === 'dark'}
