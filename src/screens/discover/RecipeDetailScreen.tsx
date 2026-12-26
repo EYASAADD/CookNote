@@ -1,4 +1,4 @@
-import { ArrowLeft } from 'lucide-react-native';
+import { ArrowLeft, Heart } from 'lucide-react-native';
 import React, { useEffect } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,6 +11,7 @@ import type {
   DiscoverScreenProps,
   MyRecipesScreenProps,
 } from '@/navigation/types';
+import { useFavoritesStore } from '@/store/useFavoritesStore';
 import { useRecipesStore } from '@/store/useRecipesStore';
 import { spacing } from '@/theme/spacing';
 import { IDLE_RESOURCE } from '@/types/resource';
@@ -29,6 +30,10 @@ export function RecipeDetailScreen({ navigation, route }: RecipeDetailProps) {
     error,
   } = useRecipesStore(state => state.details[recipeId] ?? IDLE_RESOURCE);
   const loadRecipe = useRecipesStore(state => state.loadRecipe);
+  const isFavorite = useFavoritesStore(state =>
+    state.recipeIds.includes(recipeId),
+  );
+  const toggleFavorite = useFavoritesStore(state => state.toggleFavorite);
 
   useEffect(() => {
     loadRecipe(recipeId);
@@ -62,11 +67,20 @@ export function RecipeDetailScreen({ navigation, route }: RecipeDetailProps) {
       <ScrollView>
         <RecipeContent key={recipe.id} recipe={recipe} />
       </ScrollView>
-      <View style={[styles.back, { top: top + spacing.md }]}>
+      <View style={[styles.actions, { top: top + spacing.md }]}>
         <IconButton
           icon={ArrowLeft}
           accessibilityLabel="Retour"
           onPress={goBack}
+        />
+        <View style={styles.spacer} />
+        <IconButton
+          icon={Heart}
+          accessibilityLabel={
+            isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'
+          }
+          active={isFavorite}
+          onPress={() => toggleFavorite(recipeId)}
         />
       </View>
     </AppLayout>
@@ -74,5 +88,12 @@ export function RecipeDetailScreen({ navigation, route }: RecipeDetailProps) {
 }
 
 const styles = StyleSheet.create({
-  back: { position: 'absolute', left: spacing.lg },
+  actions: {
+    position: 'absolute',
+    left: spacing.lg,
+    right: spacing.lg,
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  spacer: { flex: 1 },
 });

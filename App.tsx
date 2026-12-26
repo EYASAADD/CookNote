@@ -3,13 +3,16 @@ import {
   initialWindowMetrics,
   SafeAreaProvider,
 } from 'react-native-safe-area-context';
-import { useAuthHydrated } from '@/hooks/useAuthHydrated';
+import { useStoresHydrated } from '@/hooks/useStoresHydrated';
 import { RootNavigator } from '@/navigation/RootNavigator';
 import { useAuthStore } from '@/store/useAuthStore';
+import { connectUserStores } from '@/store/userStores';
 import { ThemeProvider } from '@/theme/ThemeContext';
 
+connectUserStores();
+
 export default function App() {
-  const isHydrated = useAuthHydrated();
+  const isHydrated = useStoresHydrated();
   const userId = useAuthStore(state => state.sessionUserId);
 
   if (!isHydrated) {
