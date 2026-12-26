@@ -9,6 +9,7 @@ import {
   recipeRepository,
 } from '@/repositories/recipeRepository';
 import { CATEGORIES } from '@/utils/guards';
+import { getRecipeImage } from '@/utils/recipeImages';
 
 /** Avance l'horloge : les tests n'attendent pas le délai simulé. */
 async function settle<T>(request: Promise<T>): Promise<T> {
@@ -30,6 +31,13 @@ beforeEach(() => {
 afterEach(() => jest.useRealTimers());
 
 describe('catalogue', () => {
+  it('a une photo pour chaque recette', () => {
+    const missing = parseCatalog(rawCatalog).filter(
+      ({ image }) => getRecipeImage(image) === null,
+    );
+    expect(missing).toEqual([]);
+  });
+
   it('contient au moins 20 recettes valides dans 5 catégories', () => {
     const recipes = parseCatalog(rawCatalog);
     expect(recipes.length).toBeGreaterThanOrEqual(20);
