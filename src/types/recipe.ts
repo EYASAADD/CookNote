@@ -24,3 +24,6 @@ export interface Recipe {
   ingredients: Ingredient[];
   steps: string[];
 }
+
+/** Recette sans identifiant : ce que le formulaire produit. */
+export type RecipeInput = Omit<Recipe, 'id'>;
