@@ -1,13 +1,11 @@
-/**
- * @format
- */
-
 import React from 'react';
-import ReactTestRenderer from 'react-test-renderer';
+import ReactTestRenderer, { act } from 'react-test-renderer';
 import App from '../App';
 
-test('renders correctly', async () => {
-  await ReactTestRenderer.act(() => {
-    ReactTestRenderer.create(<App />);
+test("l'application s'affiche sans erreur", async () => {
+  let renderer: ReactTestRenderer.ReactTestRenderer | undefined;
+  await act(() => {
+    renderer = ReactTestRenderer.create(<App />);
   });
+  expect(JSON.stringify(renderer?.toJSON())).toContain('CookNote');
 });
