@@ -64,3 +64,6 @@ export const darkColors: ThemeColors = {
   danger: '#FFB4AB',
   success: '#8FD694',
 };
+
+/** Identiques dans les deux thèmes : un QR code se lit en foncé sur blanc. */
+export const qrColors = { code: '#1B1A19', background: '#FFFFFF' } as const;
