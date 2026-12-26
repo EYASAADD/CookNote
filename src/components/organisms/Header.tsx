@@ -2,7 +2,6 @@ import { ArrowLeft } from 'lucide-react-native';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { AppText } from '@/components/atoms/AppText';
 import { IconButton } from '@/components/atoms/IconButton';
 import { spacing } from '@/theme/spacing';
@@ -28,16 +27,15 @@ export function Header({
   const { top } = useSafeAreaInsets();
 
   return (
-    <View style={[styles.container, { paddingTop: top + spacing.md }]}>
-      <Svg style={StyleSheet.absoluteFill} width="100%" height="100%">
-        <Defs>
-          <LinearGradient id="hero" x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor={colors.heroStart} />
-            <Stop offset="1" stopColor={colors.heroEnd} />
-          </LinearGradient>
-        </Defs>
-        <Rect width="100%" height="100%" fill="url(#hero)" />
-      </Svg>
+    <View
+      style={[
+        styles.container,
+        {
+          paddingTop: top + spacing.md,
+          backgroundImage: `linear-gradient(to bottom, ${colors.heroStart}, ${colors.heroEnd})`,
+        },
+      ]}
+    >
       <View style={styles.row}>
         {onBack ? (
           <IconButton
