@@ -1,16 +1,26 @@
-import { ArrowLeft, Heart, Pencil, Trash2 } from 'lucide-react-native';
-import React from 'react';
+import {
+  ArrowLeft,
+  Check,
+  Heart,
+  Pencil,
+  ShoppingBag,
+  Trash2,
+} from 'lucide-react-native';
+import React, { useState } from 'react';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Button } from '@/components/atoms/Button';
 import { IconButton } from '@/components/atoms/IconButton';
 import { StateMessage } from '@/components/molecules/StateMessage';
 import { Header } from '@/components/organisms/Header';
 import { RecipeContent } from '@/components/organisms/RecipeContent';
 import { AppLayout } from '@/components/templates/AppLayout';
 import { useRecipe } from '@/hooks/useRecipe';
+import { useTemporaryFlag } from '@/hooks/useTemporaryFlag';
 import type { RecipeDetailScreenProps } from '@/navigation/types';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
 import { useRecipesStore } from '@/store/useRecipesStore';
+import { useShoppingStore } from '@/store/useShoppingStore';
 import { spacing } from '@/theme/spacing';
 
 export function RecipeDetailScreen({
@@ -25,6 +35,11 @@ export function RecipeDetailScreen({
     state.recipeIds.includes(recipeId),
   );
   const toggleFavorite = useFavoritesStore(state => state.toggleFavorite);
+
+  const addToShopping = useShoppingStore(state => state.addRecipe);
+  const { isRaised: isJustAdded, raise: confirmAdded } = useTemporaryFlag();
+  // Tant que l'utilisateur n'a rien choisi, on suit la recette.
+  const [chosenServings, setChosenServings] = useState<number | null>(null);
 
   const goBack = () => navigation.goBack();
 
@@ -66,10 +81,34 @@ export function RecipeDetailScreen({
     );
   }
 
+  const servings = chosenServings ?? recipe.servings;
+
+  const handleAddToShopping = () => {
+    addToShopping(recipe, servings);
+    confirmAdded();
+  };
+
   return (
-    <AppLayout safeBottom={false} scrollable={false} isFullBleed>
+    <AppLayout
+      safeBottom={false}
+      scrollable={false}
+      isFullBleed
+      footer={
+        <Button
+          label={
+            isJustAdded ? 'Ajouté à ta liste' : 'Ajouter à ma liste de courses'
+          }
+          icon={isJustAdded ? Check : ShoppingBag}
+          onPress={handleAddToShopping}
+        />
+      }
+    >
       <ScrollView>
-        <RecipeContent key={recipe.id} recipe={recipe} />
+        <RecipeContent
+          recipe={recipe}
+          servings={servings}
+          onChangeServings={setChosenServings}
+        />
       </ScrollView>
       <View style={[styles.actions, { top: top + spacing.md }]}>
         <IconButton
