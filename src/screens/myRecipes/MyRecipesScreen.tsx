@@ -1,12 +1,12 @@
 import { Plus } from 'lucide-react-native';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useShallow } from 'zustand/react/shallow';
 import { Button } from '@/components/atoms/Button';
 import { SegmentedControl } from '@/components/molecules/SegmentedControl';
 import { RecipeList } from '@/components/organisms/RecipeList';
 import { TabHeader } from '@/components/organisms/TabHeader';
 import { AppLayout } from '@/components/templates/AppLayout';
+import { useAllRecipes } from '@/hooks/useAllRecipes';
 import type { MyRecipesScreenProps } from '@/navigation/types';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
 import { useRecipesStore } from '@/store/useRecipesStore';
@@ -24,27 +24,12 @@ export function MyRecipesScreen({
 }: MyRecipesScreenProps<'MyRecipes'>) {
   const [segment, setSegment] = useState<Segment>('favorites');
   const favoriteIds = useFavoritesStore(state => state.recipeIds);
-  const { catalog, myRecipes, loadCatalog } = useRecipesStore(
-    useShallow(state => ({
-      catalog: state.catalog,
-      myRecipes: state.myRecipes,
-      loadCatalog: state.loadCatalog,
-    })),
-  );
-
-  // Le catalogue est souvent déjà chargé par l'onglet Découvrir.
-  useEffect(() => {
-    if (catalog.status === 'idle') {
-      loadCatalog();
-    }
-  }, [catalog.status, loadCatalog]);
+  const myRecipes = useRecipesStore(state => state.myRecipes);
+  const { recipes, status, reload } = useAllRecipes();
 
   const favorites = useMemo(
-    () =>
-      [...myRecipes, ...(catalog.data ?? [])].filter(({ id }) =>
-        favoriteIds.includes(id),
-      ),
-    [myRecipes, catalog.data, favoriteIds],
+    () => recipes.filter(({ id }) => favoriteIds.includes(id)),
+    [recipes, favoriteIds],
   );
 
   const openRecipe = useCallback(
@@ -77,9 +62,9 @@ export function MyRecipesScreen({
         {segment === 'favorites' ? (
           <RecipeList
             recipes={favorites}
-            status={catalog.status}
+            status={status}
             emptyMessage="Aucun favori. Touche le cœur d'une recette pour la retrouver ici."
-            onRetry={loadCatalog}
+            onRetry={reload}
             onPressRecipe={openRecipe}
           />
         ) : (
@@ -87,7 +72,7 @@ export function MyRecipesScreen({
             recipes={myRecipes}
             status="success"
             emptyMessage="Tu n'as pas encore créé de recette."
-            onRetry={loadCatalog}
+            onRetry={reload}
             onPressRecipe={openRecipe}
           />
         )}

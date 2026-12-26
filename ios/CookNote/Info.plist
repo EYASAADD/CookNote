@@ -76,5 +76,9 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>CookNote utilise la caméra pour photographier tes plats et scanner les QR codes des recettes.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>CookNote ouvre ta galerie pour choisir la photo d'un plat.</string>
 </dict>
 </plist>

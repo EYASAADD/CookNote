@@ -3,13 +3,14 @@ import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { spacing } from '@/theme/spacing';
 import { useTheme } from '@/theme/ThemeContext';
+import type { Rating } from '@/types/journal';
 
-const STARS = [1, 2, 3, 4, 5] as const;
+const STARS: readonly Rating[] = [1, 2, 3, 4, 5];
 
 interface RatingStarsProps {
   value: number;
   /** Sans `onChange`, la note est affichée en lecture seule. */
-  onChange?: (value: number) => void;
+  onChange?: (value: Rating) => void;
   size?: number;
 }
 

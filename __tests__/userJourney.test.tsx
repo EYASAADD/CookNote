@@ -1,7 +1,10 @@
 import React from 'react';
-import { TextInput } from 'react-native';
+import { Linking, TextInput } from 'react-native';
 import ReactTestRenderer, { act } from 'react-test-renderer';
+import { useCameraPermission } from 'react-native-vision-camera';
+import { CodeScanner } from 'react-native-vision-camera-barcode-scanner';
 import { useAuthStore } from '@/store/useAuthStore';
+import { useJournalStore } from '@/store/useJournalStore';
 import App from '../App';
 
 let renderer: ReactTestRenderer.ReactTestRenderer;
@@ -44,6 +47,19 @@ async function type(label: string, text: string): Promise<void> {
     .filter(({ props }) => props.accessibilityLabel === label)
     .at(-1);
   await act(async () => input?.props.onChangeText(text));
+}
+
+/** Simule la lecture d'un QR code par la caméra. */
+async function scan(rawValue: string): Promise<void> {
+  const scanner = renderer.root.findByType(CodeScanner);
+  await act(async () => scanner.props.onBarcodeScanned([{ rawValue }]));
+  await wait();
+}
+
+async function openScanner(): Promise<void> {
+  await press('Carnet');
+  await press('Ajouter un plat');
+  await press('Scanner');
 }
 
 beforeEach(async () => {
@@ -104,4 +120,53 @@ test('création d’une recette, avec validation', async () => {
   expect(isShown('Salade de riz')).toBe(true);
   expect(isShown('Modifier la recette')).toBe(true);
   expect(isShown('Cuire le riz.')).toBe(true);
+});
+
+describe('carnet', () => {
+  it('scanne une recette, prend une photo et enregistre une entrée', async () => {
+    await openScanner();
+    await scan('cooknote://recipe/r-005');
+    expect(isShown('Salade grecque')).toBe(true);
+    expect(isShown('Scanner un QR code')).toBe(false);
+
+    await press('Enregistrer');
+    expect(isShown('Ajoute une photo du plat.')).toBe(true);
+    expect(isShown('Donne une note de 1 à 5.')).toBe(true);
+
+    await press('Caméra');
+    await press('Prendre la photo');
+    await press('Donner la note 4 sur 5');
+    await press('Enregistrer');
+
+    expect(isShown('Note moyenne : 4 / 5')).toBe(true);
+    expect(useJournalStore.getState().entries).toMatchObject([
+      { recipeId: 'r-005', recipeTitle: 'Salade grecque', rating: 4 },
+    ]);
+  });
+
+  it('explique qu’un QR code est inconnu, puis permet de recommencer', async () => {
+    await openScanner();
+    await scan('cooknote://recipe/r-999');
+    expect(isShown(/^Aucune recette ne correspond .*r-999/)).toBe(true);
+
+    await press('Scanner à nouveau');
+    await scan('https://example.com');
+    expect(isShown("Ce QR code n'est pas une recette CookNote.")).toBe(true);
+  });
+
+  it('propose les réglages quand la caméra est refusée', async () => {
+    const openSettings = jest
+      .spyOn(Linking, 'openSettings')
+      .mockResolvedValue(undefined);
+    jest.mocked(useCameraPermission).mockReturnValue({
+      status: 'denied',
+      hasPermission: false,
+      canRequestPermission: false,
+      requestPermission: async () => false,
+    });
+    await openScanner();
+    expect(isShown(/n'a pas accès à la caméra/)).toBe(true);
+    await press('Ouvrir les réglages');
+    expect(openSettings).toHaveBeenCalled();
+  });
 });
