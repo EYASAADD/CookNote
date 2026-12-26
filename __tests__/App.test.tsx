@@ -1,6 +1,8 @@
 import React from 'react';
+import BootSplash from 'react-native-bootsplash';
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import { useAuthStore } from '@/store/useAuthStore';
+import { useJournalStore } from '@/store/useJournalStore';
 import App from '../App';
 
 let renderer: ReactTestRenderer.ReactTestRenderer | undefined;
@@ -23,6 +25,7 @@ function isShown(text: string): boolean {
 
 beforeEach(() => {
   jest.useFakeTimers();
+  jest.mocked(BootSplash.hide).mockClear();
   useAuthStore.setState(useAuthStore.getInitialState(), true);
 });
 
@@ -57,5 +60,23 @@ describe('flux public / privé', () => {
     expect(isShown('Mes recettes')).toBe(true);
     expect(isShown('Recette du jour')).toBe(true);
     expect(isShown('Petit-déjeuner')).toBe(true);
+  });
+});
+
+describe('écran de démarrage', () => {
+  it('reste affiché tant que les données ne sont pas relues', async () => {
+    const hydrated = jest
+      .spyOn(useJournalStore.persist, 'hasHydrated')
+      .mockReturnValue(false);
+    await renderApp();
+    expect(isShown('Se connecter')).toBe(false);
+    expect(BootSplash.hide).not.toHaveBeenCalled();
+
+    hydrated.mockRestore();
+    await act(async () => {
+      await useJournalStore.persist.rehydrate();
+    });
+    expect(isShown('Se connecter')).toBe(true);
+    expect(BootSplash.hide).toHaveBeenCalledTimes(1);
   });
 });

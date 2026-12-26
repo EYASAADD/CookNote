@@ -5,6 +5,7 @@ import {
 } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React, { useMemo } from 'react';
+import BootSplash from 'react-native-bootsplash';
 import { QrScannerScreen } from '@/screens/journal/QrScannerScreen';
 import { ProfileScreen } from '@/screens/profile/ProfileScreen';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -14,6 +15,10 @@ import { AuthStack } from './AuthStack';
 import type { RootStackParamList } from './types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
+
+// App n'affiche ce navigateur qu'une fois les stores relus : le premier écran
+// visible est donc le bon, connexion ou onglets.
+const hideSplash = () => BootSplash.hide({ fade: true });
 
 export function RootNavigator() {
   const { mode, colors } = useTheme();
@@ -37,7 +42,7 @@ export function RootNavigator() {
   );
 
   return (
-    <NavigationContainer theme={navigationTheme}>
+    <NavigationContainer theme={navigationTheme} onReady={hideSplash}>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {isSignedIn ? (
           <>
