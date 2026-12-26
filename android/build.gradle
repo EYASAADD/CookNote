@@ -19,3 +19,13 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
+
+// Certaines librairies fixent un ancien compileSdk (ex. react-native-image-picker) :
+// on impose celui du projet, sans modifier node_modules.
+subprojects { subproject ->
+    subproject.plugins.withId("com.android.library") {
+        subproject.androidComponents.finalizeDsl { extension ->
+            extension.compileSdk = rootProject.ext.compileSdkVersion
+        }
+    }
+}
