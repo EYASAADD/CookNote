@@ -1,49 +1,76 @@
-import { ImagePlus, Trash2 } from 'lucide-react-native';
+import { Camera, ImagePlus, Trash2 } from 'lucide-react-native';
 import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/atoms/AppText';
 import { Button } from '@/components/atoms/Button';
-import { RecipeImage } from '@/components/atoms/RecipeImage';
 import { radius, spacing } from '@/theme/spacing';
-import type { Category } from '@/types/recipe';
+import { useTheme } from '@/theme/ThemeContext';
 import { pickPhoto } from '@/utils/pickPhoto';
+import { getRecipeImage } from '@/utils/recipeImages';
+import { CameraModal } from './CameraModal';
 
 interface PhotoFieldProps {
   photo: string;
-  category: Category;
   onChange: (photo: string) => void;
+  error?: string;
 }
 
-export function PhotoField({ photo, category, onChange }: PhotoFieldProps) {
-  const [hasError, setHasError] = useState(false);
+/** Photo prise avec la caméra ou choisie dans la galerie. */
+export function PhotoField({ photo, onChange, error }: PhotoFieldProps) {
+  const { colors } = useTheme();
+  const [isCameraOpen, setIsCameraOpen] = useState(false);
+  const [hasGalleryError, setHasGalleryError] = useState(false);
+  const source = getRecipeImage(photo);
+  const message = hasGalleryError
+    ? "La galerie n'a pas pu s'ouvrir. Réessaie."
+    : error;
 
   const handlePick = async () => {
-    setHasError(false);
+    setHasGalleryError(false);
     try {
       const uri = await pickPhoto();
       if (uri) {
         onChange(uri);
       }
     } catch {
-      setHasError(true);
+      setHasGalleryError(true);
     }
+  };
+
+  const handleCapture = (uri: string) => {
+    setIsCameraOpen(false);
+    onChange(uri);
   };
 
   return (
     <View style={styles.container}>
       <AppText variant="label">Photo</AppText>
-      <RecipeImage
-        recipe={{ image: photo, category, title: 'ta recette' }}
-        iconSize={48}
-        style={styles.preview}
-      />
-      <Button
-        label={photo ? 'Changer la photo' : 'Choisir dans la galerie'}
-        icon={ImagePlus}
-        variant="secondary"
-        onPress={handlePick}
-      />
-      {photo ? (
+      {source ? (
+        <Image
+          source={source}
+          accessibilityLabel="Photo choisie"
+          style={[styles.preview, { backgroundColor: colors.tint }]}
+        />
+      ) : null}
+      <View style={styles.buttons}>
+        <View style={styles.button}>
+          <Button
+            label="Caméra"
+            icon={Camera}
+            variant="secondary"
+            onPress={() => setIsCameraOpen(true)}
+          />
+        </View>
+        <View style={styles.button}>
+          <Button
+            label="Galerie"
+            icon={ImagePlus}
+            variant="secondary"
+            onPress={handlePick}
+          />
+        </View>
+      </View>
+      {source ? (
         <Button
           label="Retirer la photo"
           icon={Trash2}
@@ -51,16 +78,23 @@ export function PhotoField({ photo, category, onChange }: PhotoFieldProps) {
           onPress={() => onChange('')}
         />
       ) : null}
-      {hasError ? (
+      {message ? (
         <AppText variant="caption" color="danger">
-          La galerie n'a pas pu s'ouvrir. Réessaie.
+          {message}
         </AppText>
       ) : null}
+      <CameraModal
+        isVisible={isCameraOpen}
+        onClose={() => setIsCameraOpen(false)}
+        onCapture={handleCapture}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { gap: spacing.sm },
-  preview: { width: '100%', height: 180, borderRadius: radius.lg },
+  preview: { width: '100%', height: 200, borderRadius: radius.lg },
+  buttons: { flexDirection: 'row', gap: spacing.sm },
+  button: { flex: 1 },
 });

@@ -7,10 +7,10 @@ import { Button } from '@/components/atoms/Button';
 import { ChipGroup } from '@/components/molecules/ChipGroup';
 import { FormField } from '@/components/molecules/FormField';
 import { IngredientFields } from '@/components/molecules/IngredientFields';
-import { PhotoField } from '@/components/molecules/PhotoField';
 import { ServingsSelector } from '@/components/molecules/ServingsSelector';
 import { StepField } from '@/components/molecules/StepField';
 import { Header } from '@/components/organisms/Header';
+import { PhotoField } from '@/components/organisms/PhotoField';
 import { AppLayout } from '@/components/templates/AppLayout';
 import { useRecipeForm } from '@/hooks/useRecipeForm';
 import type { MyRecipesScreenProps } from '@/navigation/types';
@@ -85,11 +85,7 @@ export function RecipeFormScreen({
         onChangeText={title => change({ title })}
         error={errors.title}
       />
-      <PhotoField
-        photo={values.image}
-        category={values.category}
-        onChange={image => change({ image })}
-      />
+      <PhotoField photo={values.image} onChange={image => change({ image })} />
       <ChipGroup
         label="Catégorie"
         options={CATEGORIES}
