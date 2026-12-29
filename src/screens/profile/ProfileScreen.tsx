@@ -5,6 +5,7 @@ import { Button } from '@/components/atoms/Button';
 import { SettingSwitch } from '@/components/molecules/SettingSwitch';
 import { Header } from '@/components/organisms/Header';
 import { ProfileStats } from '@/components/organisms/ProfileStats';
+import { RecipeTransfer } from '@/components/organisms/RecipeTransfer';
 import { AppLayout } from '@/components/templates/AppLayout';
 import type { RootScreenProps } from '@/navigation/types';
 import { selectCurrentUser, useAuthStore } from '@/store/useAuthStore';
@@ -48,6 +49,7 @@ export function ProfileScreen({ navigation }: RootScreenProps<'Profile'>) {
         value={simulateErrors}
         onValueChange={setSimulateErrors}
       />
+      <RecipeTransfer />
       <Button
         label="Se déconnecter"
         icon={LogOut}
