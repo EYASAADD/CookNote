@@ -254,3 +254,23 @@ test('l’import refuse un fichier étranger, puis ajoute les recettes', async (
   expect(isShown('1 recette ajoutée.')).toBe(true);
   expect(isShown('Recettes créées : 1')).toBe(true);
 });
+
+test('la suppression du compte exige le bon mot de passe', async () => {
+  jest
+    .spyOn(useAuthStore.getState(), 'checkPassword')
+    .mockImplementation(async password => password === 'motdepasse');
+  await press('Ouvrir mon profil');
+  await press('Supprimer mon compte');
+  await press('Supprimer définitivement');
+  expect(isShown('Indique ton mot de passe.')).toBe(true);
+
+  await type('Mot de passe', 'mauvais');
+  await press('Supprimer définitivement');
+  expect(isShown('Mot de passe incorrect.')).toBe(true);
+  expect(useAuthStore.getState().accounts).toHaveLength(1);
+
+  await type('Mot de passe', 'motdepasse');
+  await press('Supprimer définitivement');
+  expect(useAuthStore.getState().accounts).toEqual([]);
+  expect(isShown('Se connecter')).toBe(true);
+});

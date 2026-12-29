@@ -6,6 +6,7 @@ export function createMMKV() {
     set: (key: string, value: string) => {
       values.set(key, value);
     },
+    getAllKeys: () => [...values.keys()],
     remove: (key: string) => values.delete(key),
   };
 }
