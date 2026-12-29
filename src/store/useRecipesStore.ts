@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { RecipeNotFoundError } from '@/repositories/errors';
 import { photoRepository } from '@/repositories/photoRepository';
+import { recipeFileRepository } from '@/repositories/recipeFileRepository';
 import { recipeRepository } from '@/repositories/recipeRepository';
 import type { Category, Recipe, RecipeInput } from '@/types/recipe';
 import {
@@ -34,6 +35,10 @@ interface RecipesActions {
   addMyRecipe: (input: RecipeInput) => Promise<string>;
   updateMyRecipe: (id: string, changes: Partial<RecipeInput>) => Promise<void>;
   deleteMyRecipe: (id: string) => void;
+  /** Faux si l'utilisateur annule. */
+  exportMyRecipes: () => Promise<boolean>;
+  /** Nombre de recettes ajoutées, ou null si l'utilisateur annule. */
+  importMyRecipes: () => Promise<number | null>;
 }
 
 type PersistedRecipes = Pick<RecipesState, 'myRecipes'>;
@@ -166,6 +171,24 @@ export const useRecipesStore = create<RecipesState & RecipesActions>()(
         if (recipe) {
           photoRepository.remove(recipe.image);
         }
+      },
+
+      exportMyRecipes: () => recipeFileRepository.save(get().myRecipes),
+
+      importMyRecipes: async () => {
+        const imported = await recipeFileRepository.open();
+        if (!imported) {
+          return null;
+        }
+        // Une recette déjà présente est gardée telle quelle, avec sa photo.
+        const knownIds = new Set(get().myRecipes.map(({ id }) => id));
+        const added = imported.filter(({ id }) => {
+          const isNew = !knownIds.has(id);
+          knownIds.add(id);
+          return isNew;
+        });
+        set(state => ({ myRecipes: [...added, ...state.myRecipes] }));
+        return added.length;
       },
     }),
     userDataOptions('recipes', EMPTY, ({ myRecipes }) => ({ myRecipes })),

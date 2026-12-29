@@ -12,6 +12,13 @@ export class InvalidCatalogError extends Error {
   }
 }
 
+export class InvalidImportError extends Error {
+  constructor(details: string) {
+    super(`Import impossible : ${details}`);
+    this.name = 'InvalidImportError';
+  }
+}
+
 /** Erreur volontaire du réglage « Simuler des erreurs ». */
 export class SimulatedError extends Error {
   constructor() {
