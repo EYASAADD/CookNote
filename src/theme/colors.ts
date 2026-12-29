@@ -59,8 +59,8 @@ export const darkColors: ThemeColors = {
   heroMuted: '#D9BCAF',
   navBackground: '#1B1918',
   navIcon: '#A8A19C',
-  navActive: '#FF8A61',
-  onNavActive: '#1B1A19',
+  navActive: '#F26A3D',
+  onNavActive: '#FFFFFF',
   danger: '#FFB4AB',
   success: '#8FD694',
 };
