@@ -1,8 +1,9 @@
-import { LogOut } from 'lucide-react-native';
-import React from 'react';
+import { LogOut, Trash2 } from 'lucide-react-native';
+import React, { useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { Button } from '@/components/atoms/Button';
 import { SettingSwitch } from '@/components/molecules/SettingSwitch';
+import { DeleteAccountModal } from '@/components/organisms/DeleteAccountModal';
 import { Header } from '@/components/organisms/Header';
 import { ProfileStats } from '@/components/organisms/ProfileStats';
 import { RecipeTransfer } from '@/components/organisms/RecipeTransfer';
@@ -26,6 +27,7 @@ export function ProfileScreen({ navigation }: RootScreenProps<'Profile'>) {
       setSimulateErrors: state.setSimulateErrors,
     })),
   );
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   return (
     <AppLayout
@@ -53,8 +55,18 @@ export function ProfileScreen({ navigation }: RootScreenProps<'Profile'>) {
       <Button
         label="Se déconnecter"
         icon={LogOut}
-        variant="danger"
+        variant="secondary"
         onPress={signOut}
+      />
+      <Button
+        label="Supprimer mon compte"
+        icon={Trash2}
+        variant="danger"
+        onPress={() => setIsDeleteOpen(true)}
+      />
+      <DeleteAccountModal
+        isVisible={isDeleteOpen}
+        onClose={() => setIsDeleteOpen(false)}
       />
     </AppLayout>
   );
