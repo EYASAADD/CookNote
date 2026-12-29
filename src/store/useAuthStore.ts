@@ -20,10 +20,22 @@ interface AuthActions {
   signUp: (input: SignUpInput) => Promise<void>;
   signIn: (input: SignInInput) => Promise<void>;
   signOut: () => void;
+  /** Vérifie le mot de passe du compte connecté. */
+  checkPassword: (password: string) => Promise<boolean>;
+  /** Retire le compte et ferme sa session. Voir deleteAccount pour ses données. */
+  removeAccount: (id: string) => void;
   clearError: () => void;
 }
 
 type PersistedAuth = Pick<AuthState, 'accounts' | 'sessionUserId'>;
+
+async function hasPassword(
+  account: Account,
+  password: string,
+): Promise<boolean> {
+  const hash = await hashPassword(password, account.passwordSalt);
+  return hash === account.passwordHash;
+}
 
 export const useAuthStore = create<AuthState & AuthActions>()(
   persist(
@@ -72,8 +84,7 @@ export const useAuthStore = create<AuthState & AuthActions>()(
           const account = get().accounts.find(item => item.email === email);
           const isValid =
             account !== undefined &&
-            (await hashPassword(input.password, account.passwordSalt)) ===
-              account.passwordHash;
+            (await hasPassword(account, input.password));
 
           // Même message dans les deux cas : on ne révèle pas si l'email existe.
           if (!isValid) {
@@ -87,6 +98,21 @@ export const useAuthStore = create<AuthState & AuthActions>()(
       },
 
       signOut: () => set({ sessionUserId: null, status: 'idle', error: null }),
+
+      checkPassword: async password => {
+        const { accounts, sessionUserId } = get();
+        const account = accounts.find(({ id }) => id === sessionUserId);
+        return account !== undefined && hasPassword(account, password);
+      },
+
+      removeAccount: id =>
+        set(state => ({
+          accounts: state.accounts.filter(account => account.id !== id),
+          sessionUserId:
+            state.sessionUserId === id ? null : state.sessionUserId,
+          status: 'idle',
+          error: null,
+        })),
 
       clearError: () => set({ status: 'idle', error: null }),
     }),
