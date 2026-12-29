@@ -27,3 +27,11 @@ export function readThemeMode(userId: string | null): ThemeMode | null {
 export function writeThemeMode(userId: string | null, mode: ThemeMode): void {
   mmkv.set(themeKey(userId), mode);
 }
+
+/** Efface toutes les clés d'un utilisateur : elles finissent par « :<userId> ». */
+export function removeUserData(userId: string): void {
+  mmkv
+    .getAllKeys()
+    .filter(key => key.endsWith(`:${userId}`))
+    .forEach(key => mmkv.remove(key));
+}
