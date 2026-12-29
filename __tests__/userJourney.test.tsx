@@ -1,3 +1,4 @@
+import { readFile } from '@dr.pogodin/react-native-fs';
 import React from 'react';
 import { Linking, TextInput } from 'react-native';
 import ReactTestRenderer, { act } from 'react-test-renderer';
@@ -8,6 +9,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
 import { useJournalStore } from '@/store/useJournalStore';
 import { useRecipesStore } from '@/store/useRecipesStore';
+import { createRecipeExport } from '@/utils/recipeExport';
 import App from '../App';
 
 let renderer: ReactTestRenderer.ReactTestRenderer;
@@ -125,7 +127,7 @@ test('création d’une recette, avec validation', async () => {
   expect(isShown('Cuire le riz.')).toBe(true);
 
   await press('Partager la recette');
-  expect(isShown(/ne fonctionne que dans ton compte/)).toBe(true);
+  expect(isShown(/importer ton fichier JSON/)).toBe(true);
 });
 
 test('le QR code partagé est relu par le scanner', async () => {
@@ -133,7 +135,7 @@ test('le QR code partagé est relu par le scanner', async () => {
   await press('Partager la recette');
   const link: string = renderer.root.findByType(QRCode).props.value;
   expect(link).toMatch(/^cooknote:\/\/recipe\/r-\d{3}$/);
-  expect(isShown(/ne fonctionne que dans ton compte/)).toBe(false);
+  expect(isShown(/importer ton fichier JSON/)).toBe(false);
 
   await press('Retour');
   expect(renderer.root.findAllByType(QRCode)).toHaveLength(0);
@@ -224,4 +226,31 @@ test('le profil affiche des statistiques toujours à jour', async () => {
   expect(isShown('Favoris : 1')).toBe(true);
   expect(isShown('Plats réalisés : 2')).toBe(true);
   expect(isShown('Note moyenne : 4,5 / 5')).toBe(true);
+});
+
+test('l’import refuse un fichier étranger, puis ajoute les recettes', async () => {
+  await act(async () => {
+    useRecipesStore.setState({ myRecipes: [] });
+  });
+  await press('Ouvrir mon profil');
+
+  jest.mocked(readFile).mockResolvedValueOnce('bonjour');
+  await press('Importer des recettes');
+  expect(isShown("Ce fichier n'est pas un export CookNote valide.")).toBe(true);
+
+  const recipe = {
+    id: 'u-import',
+    title: 'Crêpes',
+    category: 'dessert' as const,
+    difficulty: 'facile' as const,
+    durationMin: 20,
+    servings: 4,
+    image: '',
+    ingredients: [{ name: 'Farine', quantity: 250, unit: 'g' }],
+    steps: ['Cuire.'],
+  };
+  jest.mocked(readFile).mockResolvedValueOnce(createRecipeExport([recipe]));
+  await press('Importer des recettes');
+  expect(isShown('1 recette ajoutée.')).toBe(true);
+  expect(isShown('Recettes créées : 1')).toBe(true);
 });

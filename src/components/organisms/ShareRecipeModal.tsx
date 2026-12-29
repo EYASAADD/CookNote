@@ -11,7 +11,7 @@ import { Header } from './Header';
 
 interface ShareRecipeModalProps {
   recipe: Recipe;
-  /** Une recette personnelle n'existe que dans le compte de son auteur. */
+  /** Une recette personnelle est inconnue des comptes qui ne l'ont pas importée. */
   isMine: boolean;
   isVisible: boolean;
   onClose: () => void;
@@ -54,8 +54,9 @@ export function ShareRecipeModal({
               color="textMuted"
               style={styles.centered}
             >
-              Tu as créé cette recette : son code ne fonctionne que dans ton
-              compte, sur ce téléphone.
+              Cette recette ne fait pas partie du catalogue : pour lire son
+              code, l'autre personne doit d'abord importer ton fichier JSON
+              (Profil).
             </AppText>
           ) : null}
         </View>
