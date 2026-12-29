@@ -1,6 +1,7 @@
 import React from 'react';
 import { Linking, TextInput } from 'react-native';
 import ReactTestRenderer, { act } from 'react-test-renderer';
+import QRCode from 'react-native-qrcode-svg';
 import { useCameraPermission } from 'react-native-vision-camera';
 import { CodeScanner } from 'react-native-vision-camera-barcode-scanner';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -122,6 +123,25 @@ test('création d’une recette, avec validation', async () => {
   expect(isShown('Salade de riz')).toBe(true);
   expect(isShown('Modifier la recette')).toBe(true);
   expect(isShown('Cuire le riz.')).toBe(true);
+
+  await press('Partager la recette');
+  expect(isShown(/ne fonctionne que dans ton compte/)).toBe(true);
+});
+
+test('le QR code partagé est relu par le scanner', async () => {
+  await press(/, \d+ min/);
+  await press('Partager la recette');
+  const link: string = renderer.root.findByType(QRCode).props.value;
+  expect(link).toMatch(/^cooknote:\/\/recipe\/r-\d{3}$/);
+  expect(isShown(/ne fonctionne que dans ton compte/)).toBe(false);
+
+  await press('Retour');
+  expect(renderer.root.findAllByType(QRCode)).toHaveLength(0);
+
+  await openScanner();
+  await scan(link);
+  expect(isShown('Nouvelle entrée')).toBe(true);
+  expect(isShown('Scanner un QR code')).toBe(false);
 });
 
 describe('carnet', () => {

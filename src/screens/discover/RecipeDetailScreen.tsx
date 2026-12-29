@@ -3,6 +3,7 @@ import {
   Check,
   Heart,
   Pencil,
+  QrCode,
   ShoppingBag,
   Trash2,
 } from 'lucide-react-native';
@@ -14,6 +15,7 @@ import { IconButton } from '@/components/atoms/IconButton';
 import { StateMessage } from '@/components/molecules/StateMessage';
 import { Header } from '@/components/organisms/Header';
 import { RecipeContent } from '@/components/organisms/RecipeContent';
+import { ShareRecipeModal } from '@/components/organisms/ShareRecipeModal';
 import { AppLayout } from '@/components/templates/AppLayout';
 import { useRecipe } from '@/hooks/useRecipe';
 import { useTemporaryFlag } from '@/hooks/useTemporaryFlag';
@@ -40,6 +42,8 @@ export function RecipeDetailScreen({
   const { isRaised: isJustAdded, raise: confirmAdded } = useTemporaryFlag();
   // Tant que l'utilisateur n'a rien choisi, on suit la recette.
   const [chosenServings, setChosenServings] = useState<number | null>(null);
+
+  const [isSharing, setIsSharing] = useState(false);
 
   const goBack = () => navigation.goBack();
 
@@ -137,6 +141,11 @@ export function RecipeDetailScreen({
           </>
         ) : null}
         <IconButton
+          icon={QrCode}
+          accessibilityLabel="Partager la recette"
+          onPress={() => setIsSharing(true)}
+        />
+        <IconButton
           icon={Heart}
           accessibilityLabel={
             isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'
@@ -145,6 +154,12 @@ export function RecipeDetailScreen({
           onPress={() => toggleFavorite(recipeId)}
         />
       </View>
+      <ShareRecipeModal
+        recipe={recipe}
+        isMine={isMine}
+        isVisible={isSharing}
+        onClose={() => setIsSharing(false)}
+      />
     </AppLayout>
   );
 }
