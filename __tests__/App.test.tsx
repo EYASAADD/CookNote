@@ -84,10 +84,13 @@ describe('écran de démarrage', () => {
   });
 
   it('laisse la place à l’app après l’image de lancement', async () => {
-    await renderApp();
+    await act(async () => {
+      renderer = ReactTestRenderer.create(<App />);
+    });
     const cover = renderer?.root.findByType(LaunchCover);
     expect(cover?.children).toHaveLength(1);
-    await act(() => jest.advanceTimersByTimeAsync(3000));
+    // L'utilisateur ne doit pas attendre plus d'une seconde.
+    await act(() => jest.advanceTimersByTimeAsync(1000));
     expect(cover?.children).toHaveLength(0);
   });
 });
