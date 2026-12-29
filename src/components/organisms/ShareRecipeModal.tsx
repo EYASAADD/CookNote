@@ -11,15 +11,12 @@ import { Header } from './Header';
 
 interface ShareRecipeModalProps {
   recipe: Recipe;
-  /** Une recette personnelle est inconnue des comptes qui ne l'ont pas importée. */
-  isMine: boolean;
   isVisible: boolean;
   onClose: () => void;
 }
 
 export function ShareRecipeModal({
   recipe,
-  isMine,
   isVisible,
   onClose,
 }: ShareRecipeModalProps) {
@@ -46,19 +43,8 @@ export function ShareRecipeModal({
             />
           </View>
           <AppText color="textMuted" style={styles.centered}>
-            Pour le lire : Carnet, Ajouter un plat, puis Scanner.
+            Veuillez scanner ce QR code avec l'application CookNote.
           </AppText>
-          {isMine ? (
-            <AppText
-              variant="caption"
-              color="textMuted"
-              style={styles.centered}
-            >
-              Cette recette ne fait pas partie du catalogue : pour lire son
-              code, l'autre personne doit d'abord importer ton fichier JSON
-              (Profil).
-            </AppText>
-          ) : null}
         </View>
       </AppLayout>
     </Modal>

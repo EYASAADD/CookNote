@@ -156,7 +156,6 @@ export function RecipeDetailScreen({
       </View>
       <ShareRecipeModal
         recipe={recipe}
-        isMine={isMine}
         isVisible={isSharing}
         onClose={() => setIsSharing(false)}
       />
