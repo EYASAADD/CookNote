@@ -73,7 +73,13 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
             <View
               style={[
                 styles.icon,
-                isFocused && { backgroundColor: colors.navActive },
+                // Toujours une couleur de fond : si elle n'apparaît qu'au
+                // changement d'onglet, Android peut perdre les coins arrondis.
+                {
+                  backgroundColor: isFocused
+                    ? colors.navActive
+                    : colors.navBackground,
+                },
               ]}
             >
               <Icon

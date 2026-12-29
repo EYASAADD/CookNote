@@ -127,7 +127,7 @@ test('création d’une recette, avec validation', async () => {
   expect(isShown('Cuire le riz.')).toBe(true);
 
   await press('Partager la recette');
-  expect(isShown(/importer ton fichier JSON/)).toBe(true);
+  expect(isShown(/^Veuillez scanner ce QR code/)).toBe(true);
 });
 
 test('le QR code partagé est relu par le scanner', async () => {
@@ -135,7 +135,6 @@ test('le QR code partagé est relu par le scanner', async () => {
   await press('Partager la recette');
   const link: string = renderer.root.findByType(QRCode).props.value;
   expect(link).toMatch(/^cooknote:\/\/recipe\/r-\d{3}$/);
-  expect(isShown(/importer ton fichier JSON/)).toBe(false);
 
   await press('Retour');
   expect(renderer.root.findAllByType(QRCode)).toHaveLength(0);

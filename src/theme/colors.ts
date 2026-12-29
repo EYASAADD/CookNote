@@ -37,7 +37,7 @@ export const lightColors: ThemeColors = {
   heroMuted: '#5E4238',
   navBackground: '#FFFFFF',
   navIcon: '#75716D',
-  navActive: '#1B1A19',
+  navActive: '#F26A3D',
   onNavActive: '#FFFFFF',
   danger: '#B3261E',
   success: '#2E7D32',
