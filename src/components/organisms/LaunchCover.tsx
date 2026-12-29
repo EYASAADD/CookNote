@@ -6,8 +6,8 @@ import { spacing } from '@/theme/spacing';
 import { useTheme } from '@/theme/ThemeContext';
 
 const ILLUSTRATION = require('@assets/images/welcome/launch.webp');
-const VISIBLE_MS = 1800;
-const FADE_MS = 300;
+const VISIBLE_MS = 700;
+const FADE_MS = 200;
 
 /**
  * Image plein écran affichée à chaque lancement, au-dessus de l'app.
