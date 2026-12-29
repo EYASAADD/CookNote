@@ -3,7 +3,6 @@ import {
   initialWindowMetrics,
   SafeAreaProvider,
 } from 'react-native-safe-area-context';
-import { LaunchCover } from '@/components/organisms/LaunchCover';
 import { useStoresHydrated } from '@/hooks/useStoresHydrated';
 import { RootNavigator } from '@/navigation/RootNavigator';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -24,7 +23,6 @@ export default function App() {
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <ThemeProvider userId={userId}>
         <RootNavigator />
-        <LaunchCover />
       </ThemeProvider>
     </SafeAreaProvider>
   );
