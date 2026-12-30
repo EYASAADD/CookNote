@@ -3,6 +3,7 @@ import BootSplash from 'react-native-bootsplash';
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useJournalStore } from '@/store/useJournalStore';
+import { LaunchCover } from '@/components/organisms/LaunchCover';
 import App from '../App';
 
 let renderer: ReactTestRenderer.ReactTestRenderer | undefined;
@@ -80,5 +81,13 @@ describe('écran de démarrage', () => {
     });
     expect(isShown('Se connecter')).toBe(true);
     expect(BootSplash.hide).toHaveBeenCalledTimes(1);
+  });
+
+  it('laisse la place à l’app après l’image de lancement', async () => {
+    await renderApp();
+    const cover = renderer?.root.findByType(LaunchCover);
+    expect(cover?.children).toHaveLength(1);
+    await act(() => jest.advanceTimersByTimeAsync(3000));
+    expect(cover?.children).toHaveLength(0);
   });
 });

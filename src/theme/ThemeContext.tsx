@@ -5,7 +5,6 @@ import React, {
   useMemo,
   useState,
 } from 'react';
-import { useColorScheme } from 'react-native';
 import { readThemeMode, writeThemeMode } from '@/store/storage';
 import type { ThemeMode } from '@/types/theme';
 import { darkColors, lightColors, type ThemeColors } from './colors';
@@ -23,10 +22,12 @@ interface ThemeProviderProps {
   children: React.ReactNode;
 }
 
+/** Le thème sombre est un choix fait dans le profil. */
+const DEFAULT_MODE: ThemeMode = 'light';
+
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ userId, children }: ThemeProviderProps) {
-  const systemMode: ThemeMode = useColorScheme() === 'dark' ? 'dark' : 'light';
   const savedMode = useMemo(() => readThemeMode(userId), [userId]);
   const [choice, setChoice] = useState<{
     userId: string | null;
@@ -35,7 +36,7 @@ export function ThemeProvider({ userId, children }: ThemeProviderProps) {
 
   // Un choix fait par un utilisateur ne s'applique jamais à un autre.
   const chosenMode = choice?.userId === userId ? choice.mode : savedMode;
-  const mode = chosenMode ?? systemMode;
+  const mode = chosenMode ?? DEFAULT_MODE;
 
   const setMode = useCallback(
     (next: ThemeMode) => {
