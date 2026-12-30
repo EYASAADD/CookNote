@@ -37,7 +37,11 @@ export function SignInScreen({ navigation }: AuthScreenProps<'SignIn'>) {
   return (
     <AppLayout
       header={
-        <Header title="CookNote" subtitle="Content de te revoir en cuisine." />
+        <Header
+          title="Se connecter"
+          subtitle="Content de te revoir en cuisine."
+          onBack={() => navigation.goBack()}
+        />
       }
     >
       <FormField

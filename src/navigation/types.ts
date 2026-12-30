@@ -7,6 +7,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { Category } from '@/types/recipe';
 
 export type AuthStackParamList = {
+  Welcome: undefined;
   SignIn: undefined;
   SignUp: undefined;
 };

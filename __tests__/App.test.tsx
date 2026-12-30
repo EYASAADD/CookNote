@@ -35,8 +35,10 @@ afterEach(async () => {
 });
 
 describe('flux public / privé', () => {
-  it('montre la connexion sans session', async () => {
+  it('montre la page de bienvenue sans session', async () => {
     await renderApp();
+    expect(isShown('CookNote')).toBe(true);
+    expect(isShown('Créer un compte')).toBe(true);
     expect(isShown('Se connecter')).toBe(true);
     expect(isShown('Ouvrir mon profil')).toBe(false);
   });

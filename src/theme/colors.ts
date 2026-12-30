@@ -6,6 +6,7 @@ export interface ThemeColors {
   text: string;
   textMuted: string;
   accent: string;
+  brand: string;
   onAccent: string;
   tint: string;
   onTint: string;
@@ -29,6 +30,7 @@ export const lightColors: ThemeColors = {
   text: '#1B1A19',
   textMuted: '#75716D',
   accent: '#F26A3D',
+  brand: '#B23A12',
   onAccent: '#1B1A19',
   tint: '#FFE4D8',
   onTint: '#8F3413',
@@ -51,6 +53,7 @@ export const darkColors: ThemeColors = {
   text: '#F6F2EF',
   textMuted: '#A8A19C',
   accent: '#FF8A61',
+  brand: '#FF8A61',
   onAccent: '#1B1A19',
   tint: '#43281D',
   onTint: '#FFB79B',
