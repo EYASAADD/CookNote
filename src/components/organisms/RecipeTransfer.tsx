@@ -16,9 +16,6 @@ export function RecipeTransfer() {
       <AppText variant="heading" accessibilityRole="header">
         Sauvegarder mes recettes
       </AppText>
-      <AppText color="textMuted">
-        Un fichier JSON avec les recettes que tu as créées, sans leurs photos.
-      </AppText>
       <Button
         label="Exporter mes recettes"
         icon={Upload}
